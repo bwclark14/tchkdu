@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDU Curriculum Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen font-sans relative">
+
+    <div id="app" class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+        <header class="mb-8">
+            <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">Technologies KDU Curriculum Explorer</h1>
+            <p class="text-slate-600 mt-1">Explore the Technology Know/Do/Understand model</p>
+        </header>
+
+        <details class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-8 group transition-all duration-300">
+            <summary class="text-lg font-bold text-indigo-700 cursor-pointer mb-4 select-none list-none flex justify-between items-center">
+                <span>About The Technologies</span>
+                <span class="transition-transform duration-300 group-open:rotate-180">&darr;</span>
+            </summary>
+            
+            <div class="space-y-8 mt-4 text-slate-700">
+                <section class="border-l-4 border-indigo-500 pl-4">
+                    <h3 class="text-xs font-extrabold uppercase text-slate-400 mb-2 tracking-wider">Rationale</h3>
+                    <p class="text-sm leading-relaxed text-slate-600">The Technology and Innovation curriculum gives children and young people opportunities to learn with, through and about technology to be creative, critical thinkers who use ethical, sustainable, and innovative approaches to address real world challenges, bridging theory and practice while preparing them to thrive as adaptable, socially aware citizens in a dynamic, inclusive, and rapidly evolving world.</p>
+                </section>
+
+                <section>
+                    <h3 class="text-xs font-extrabold uppercase text-slate-400 mb-4 tracking-wider">Big Ideas</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-sky-50 p-5 rounded-xl border border-sky-100 shadow-sm">
+                            <h4 class="font-bold text-sky-900 mb-2 flex items-center gap-2">
+                                <span class="text-lg">🌍</span> Understanding Our World
+                            </h4>
+                            <p class="text-xs text-sky-850 leading-relaxed">We live in a complex world full of physical, digital, social, and economic systems. Modern living requires critically evaluating the products and decisions that shape the world around them and understanding how data is created and used, and how systems recognise patterns.</p>
+                        </div>
+                        <div class="bg-emerald-50 p-5 rounded-xl border border-emerald-100 shadow-sm">
+                            <h4 class="font-bold text-emerald-900 mb-2 flex items-center gap-2">
+                                <span class="text-lg">💡</span> Innovation
+                            </h4>
+                            <p class="text-xs text-emerald-850 leading-relaxed">Engaging with our world requires the confident use of tools, materials, and processes to create products and services. Practical skills like designing, making, testing, and refining are essential to tackling real-world challenges.</p>
+                        </div>
+                        <div class="bg-amber-50 p-5 rounded-xl border border-amber-100 shadow-sm">
+                            <h4 class="font-bold text-amber-900 mb-2 flex items-center gap-2">
+                                <span class="text-lg">🌱</span> Shaping Our Future
+                            </h4>
+                            <p class="text-xs text-amber-850 leading-relaxed">Every technological decision has economic, environmental, and social impacts. By critiquing the implications of technology, learners develop the capacity to make responsible choices and actively shape a more sustainable and equitable future.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="text-xs font-extrabold uppercase text-slate-400 mb-4 tracking-wider">Strands &amp; Understandings Matrix</h3>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl shadow-sm custom-scrollbar">
+                        <table class="w-full text-left border-collapse bg-white text-xs min-w-[900px]">
+                            <thead>
+                                <tr class="bg-indigo-900 text-white font-semibold uppercase tracking-wider text-[10px]">
+                                    <th class="p-4 border-r border-indigo-850 w-[15%]">Strand</th>
+                                    <th class="p-4 border-r border-indigo-850 w-[20%]">Description</th>
+                                    <th class="p-4 border-r border-indigo-850 w-[13%]">Early</th>
+                                    <th class="p-4 border-r border-indigo-850 w-[13%]">First</th>
+                                    <th class="p-4 border-r border-indigo-850 w-[13%]">Second</th>
+                                    <th class="p-4 border-r border-indigo-850 w-[13%]">Third</th>
+                                    <th class="p-4 w-[13%]">Fourth</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-600">
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="p-4 font-bold text-slate-800 border-r border-slate-200 bg-slate-50/50">Identify, Define, Explore and Articulate (IDEAs)</td>
+                                    <td class="p-4 border-r border-slate-200 leading-relaxed">Developing learners’ ability to apply knowledge, creative problem solving, and innovative thinking to design and improve solutions</td>
+                                    <td class="p-4 border-r border-slate-200">Design ideas can be imagined and explored to change and create new things.</td>
+                                    <td class="p-4 border-r border-slate-200">Being open-minded and creative is required to invent and imagine new ideas (to solve problems)</td>
+                                    <td class="p-4 border-r border-slate-200">Solving a problem involves working with others to plan, create, test, improve and share ideas</td>
+                                    <td class="p-4 border-r border-slate-200">Ideas are created through an iterative process of identifying problems and needs, creating, testing and communicating ideas, which result in an output.</td>
+                                    <td class="p-4">Ideas are created through a structured, iterative process in which problems are researched, ideas are represented and communicated, prototypes are tested, and solutions are refined based on evidence and constraints.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="p-4 font-bold text-slate-800 border-r border-slate-200 bg-slate-50/50">People and Planet</td>
+                                    <td class="p-4 border-r border-slate-200 leading-relaxed">The impact of technology and innovation on people and the environment.</td>
+                                    <td class="p-4 border-r border-slate-200">Everything is made from something.</td>
+                                    <td class="p-4 border-r border-slate-200">Making new things requires raw resources and this causes environmental damage</td>
+                                    <td class="p-4 border-r border-slate-200">Technology can affect people's lives and choices in different ways, and that it is important to consider fairness and environmental impact</td>
+                                    <td class="p-4 border-r border-slate-200">Designing and using products and services requires balancing the benefits for people with the need to protect the environment and support communities.</td>
+                                    <td class="p-4">Justifying and evaluating products and services involves balancing ethical considerations alongside social, environmental, and economic impacts to achieve responsible outcomes.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="p-4 font-bold text-slate-800 border-r border-slate-200 bg-slate-50/50">Systems</td>
+                                    <td class="p-4 border-r border-slate-200 leading-relaxed">A system is an organised collection of parts (people, processes, technologies, resources) that work together.</td>
+                                    <td class="p-4 border-r border-slate-200">There are different types of systems.</td>
+                                    <td class="p-4 border-r border-slate-200">Systems are made up of people, roles and processes</td>
+                                    <td class="p-4 border-r border-slate-200">Systems are made up of connected parts that work together to take inputs, process them and produce outputs</td>
+                                    <td class="p-4 border-r border-slate-200">Components of systems include people, processes, and resources, and that changing any of the parts will have an impact on system performance and behaviour.</td>
+                                    <td class="p-4">Technological, social, and digital systems are dynamic networks where behaviour and outcomes are shaped by how systems interact with each other.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="p-4 font-bold text-slate-800 border-r border-slate-200 bg-slate-50/50">A Data Rich World</td>
+                                    <td class="p-4 border-r border-slate-200 leading-relaxed">Data is collected, organised, processed and used to help people and machines make decisions or predictions about the world.</td>
+                                    <td class="p-4 border-r border-slate-200">Data is explored by looking, asking, and paying attention to what we notice.</td>
+                                    <td class="p-4 border-r border-slate-200">Data can be organised to give information about the world.</td>
+                                    <td class="p-4 border-r border-slate-200">Data and information can be sourced, structured, manipulated or presented to show patterns, predict trends or help make decisions</td>
+                                    <td class="p-4 border-r border-slate-200">Data is valuable and used by organisations, and analysing data, its sources, and patterns helps us judge how reliable it is and how decisions or predictions are made.</td>
+                                    <td class="p-4">Quality, quantity, structure, and classification of data influence analysis, reliability and bias.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="p-4 font-bold text-slate-800 border-r border-slate-200 bg-slate-50/50">Make It Happen</td>
+                                    <td class="p-4 border-r border-slate-200 leading-relaxed">Making is the process of creating or changing models, products, systems, digital solutions or services. It involves the considered selection, and skilful use, of tools, the manipulation of resources by understanding their physical or digital properties.</td>
+                                    <td class="p-4 border-r border-slate-200">Making is when you use design ideas to create or change something.</td>
+                                    <td class="p-4 border-r border-slate-200">Making is creating or changing digital or physical products using resources and tools.</td>
+                                    <td class="p-4 border-r border-slate-200">Specialist skills, resources and tools are required to make things.</td>
+                                    <td class="p-4 border-r border-slate-200">Developing skills and using tools and resources appropriately are needed to create a reliable solution as part of a wider design and development process.</td>
+                                    <td class="p-4">Technical skill, accuracy, and an understanding of how resources and tools behave physically or digitally are needed to create a successful solution.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </details>
+
+        <!-- Filter Controls -->
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 mb-6 flex flex-wrap gap-4 items-end">
+            <div class="flex-1 min-w-[150px]">
+                <label class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">Level</label>
+                <select id="levelFilter" class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-lg p-2.5 outline-none focus:border-indigo-500 transition text-sm font-medium"></select>
+            </div>
+            <div id="optionFilterContainer" class="flex-1 min-w-[150px] hidden">
+                <label class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">Option</label>
+                <select id="optionFilter" class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-lg p-2.5 outline-none focus:border-indigo-500 transition text-sm font-medium">
+                    <option value="">All Options</option>
+                    <option value="A">Option A Only</option>
+                    <option value="B">Option B Only</option>
+                </select>
+            </div>
+            <div class="flex-1 min-w-[150px]">
+                <label class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">Strand</label>
+                <select id="strandFilter" class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-lg p-2.5 outline-none focus:border-indigo-500 transition text-sm font-medium"></select>
+            </div>
+            <div class="flex-1 min-w-[150px]">
+                <label class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">Sub Strand</label>
+                <select id="subStrandFilter" class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-lg p-2.5 outline-none focus:border-indigo-500 transition text-sm font-medium"></select>
+            </div>
+            <div class="flex-1 min-w-[150px]">
+                <label class="block text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">Core</label>
+                <select id="coreFilter" class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-lg p-2.5 outline-none focus:border-indigo-500 transition text-sm font-medium"></select>
+            </div>
+            <div class="flex gap-2 w-full md:w-auto mt-2 md:mt-0">
+                <button id="resetFilters" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 py-2.5 rounded-lg transition text-sm font-bold shadow-sm">Reset</button>
+            </div>
+            <div class="flex gap-2 w-full lg:w-auto mt-2 lg:mt-0">
+                <button id="toggleList" class="flex-1 bg-indigo-600 text-white px-5 py-2.5 rounded-lg hover:bg-indigo-700 transition font-bold text-sm shadow-sm">List View</button>
+                <button id="toggleMatrix" class="flex-1 bg-indigo-50 text-indigo-700 px-5 py-2.5 rounded-lg hover:bg-indigo-100 transition font-bold text-sm">Matrix View</button>
+                <button id="toggleGrid" class="flex-1 bg-indigo-50 text-indigo-700 px-5 py-2.5 rounded-lg hover:bg-indigo-100 transition font-bold text-sm">Grid View</button>
+            </div>
+        </div>
+
+        <div id="contentArea">
+            <div id="curriculumList" class="grid grid-cols-1 gap-6"></div>
+            <div id="matrixView" class="hidden overflow-x-auto border border-slate-200 rounded-xl shadow-sm bg-white"></div>
+            <div id="gridView" class="hidden">
+                <div id="gridControls" class="mb-4 flex items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <button id="prevGrid" class="bg-slate-50 text-slate-700 border border-slate-200 px-4 py-2 rounded-lg hover:bg-slate-100 font-bold transition flex items-center gap-2 text-sm">
+                        <span>&larr;</span> Previous
+                    </button>
+                    <span id="gridTitle" class="font-extrabold text-indigo-900 tracking-tight text-base sm:text-lg"></span>
+                    <button id="nextGrid" class="bg-slate-50 text-slate-700 border border-slate-200 px-4 py-2 rounded-lg hover:bg-slate-100 font-bold transition flex items-center gap-2 text-sm">
+                        Next <span>&rarr;</span>
+                    </button>
+                </div>
+                <div id="gridContent" class="overflow-x-auto border border-slate-200 rounded-xl shadow-sm bg-white custom-scrollbar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notes Modal Overlay -->
+    <div id="notesModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div id="notesModalContainer" class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col max-h-[85vh]">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-start bg-slate-50">
+                <div>
+                    <span id="modalMeta" class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full uppercase tracking-wider"></span>
+                    <h3 id="modalTitle" class="text-lg font-bold text-slate-800 mt-2">Notes &amp; Context</h3>
+                    <p id="modalSubtitle" class="text-xs text-indigo-700 font-bold mt-1"></p>
+                </div>
+                <button id="closeModal" class="text-slate-400 hover:text-slate-600 transition p-1 hover:bg-slate-100 rounded-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="modalBody" class="p-6 overflow-y-auto custom-scrollbar text-slate-650 text-sm leading-relaxed space-y-3 flex-1"></div>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+                <button id="closeModalBtn" class="bg-indigo-600 hover:bg-indigo-750 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition shadow-md hover:shadow-lg">Close Details</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSHuecZj0rmvyujL_l8fjgVoUgnJRMmMy5eNtRfekA1IASqhdc5QLWzF3GpG0IlYTb5vYVttD6fuT80/pub?gid=0&single=true&output=csv";
+        const LEVEL_ORDER = ["Early", "First", "Second", "Third", "Fourth"];
+        let curriculumData = [];
+        let currentView = 'list';
+        let gridPairIndex = 0;
+        let filters = { level: '', strand: '', subStrand: '', option: '', core: '' };
+        
+        const STRAND_DESCRIPTIONS = {
+            "IDEAs": "Identify, Define, Explore and Articulate (IDEAs)Developing learners’ ability to apply knowledge, creative problem solving, and innovative thinking to design and improve solutions.",
+            "People and Planet": "The impact of technology and innovation on people and the environment.",
+            "Systems": "A system is an organised collection of parts (people, processes, technologies, resources) that work together.",
+            "A Data Rich World": "Data is collected, organised, processed and used to help people and machines make decisions or predictions about the world.",
+            "Make It Happen": "Making is the process of creating or changing models, products, systems, digital solutions or services."
+        };
+
+        function parseMarkdown(text) {
+            return text ? text.replace(/\*([^*]+)\*/g, '<strong class="font-bold text-slate-900">$1</strong>') : '';
+        }
+
+        function formatBullets(text) {
+            if (!text || text.trim() === '') return '<p class="text-xs text-slate-400 italic">None</p>';
+            const lines = text.split('\n').map(i => i.trim()).filter(Boolean);
+            let html = '';
+            let inList = false;
+            lines.forEach(line => {
+                const isHeader = /^\*[^*]+\*$/.test(line);
+                if (isHeader) {
+                    if (inList) { html += '</ul>'; inList = false; }
+                    html += `<p class="text-[10px] font-bold text-slate-800 mt-2 mb-1">${parseMarkdown(line)}</p>`;
+                } else {
+                    if (!inList) { html += `<ul class="list-disc pl-4 space-y-0.5 text-xs text-slate-700">`; inList = true; }
+                    html += `<li>${parseMarkdown(line)}</li>`;
+                }
+            });
+            if (inList) html += '</ul>';
+            return html;
+        }
+        
+        function formatNotes(text) {
+            if (!text || text.trim() === '') return '<p class="text-sm text-slate-400 italic">No notes provided for this curriculum entry.</p>';
+            return text.split('\n')
+                       .map(line => line.trim())
+                       .filter(line => line.length > 0)
+                       .map(line => `<p class="mb-3 text-slate-650 leading-relaxed text-sm">${line}</p>`)
+                       .join('');
+        }
+
+        function openNotesModal(level, strand, subStrand, rawNotes) {
+            const modal = document.getElementById('notesModal');
+            const container = document.getElementById('notesModalContainer');
+            
+            document.getElementById('modalMeta').textContent = level + (filters.option ? ` - Option ${filters.option}` : '');
+            document.getElementById('modalTitle').textContent = strand;
+            document.getElementById('modalSubtitle').textContent = subStrand;
+            document.getElementById('modalBody').innerHTML = formatNotes(rawNotes);
+            
+            modal.classList.remove('pointer-events-none', 'opacity-0');
+            modal.classList.add('opacity-100');
+            container.classList.remove('scale-95');
+            container.classList.add('scale-100');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('notesModal');
+            const container = document.getElementById('notesModalContainer');
+            modal.classList.add('pointer-events-none', 'opacity-0');
+            modal.classList.remove('opacity-100');
+            container.classList.add('scale-95');
+            container.classList.remove('scale-100');
+        }
+
+        window.showNotesByIndex = function(index) {
+            const item = curriculumData[index];
+            if (item) openNotesModal(item.Level, item.Strand, item['Sub Strand'], item.Notes);
+        };
+
+        window.showNotesByLookup = function(level, strand, subStrand) {
+            const item = curriculumData.find(i => i.Level === level && i.Strand === strand && i['Sub Strand'] === subStrand);
+            if (item) openNotesModal(item.Level, item.Strand, item['Sub Strand'], item.Notes);
+            else openNotesModal(level, strand, subStrand, '');
+        };
+
+        async function fetchData() {
+            try {
+                const response = await fetch(CSV_URL);
+                const csv = await response.text();
+                Papa.parse(csv, {
+                    header: true,
+                    skipEmptyLines: true,
+                    complete: (results) => {
+                        curriculumData = results.data;
+                        updateFilterOptions();
+                        render();
+                    }
+                });
+            } catch (error) {
+                document.getElementById('curriculumList').innerHTML = `<div class="text-red-500 p-8 text-center font-bold">Error loading data.</div>`;
+            }
+        }
+
+        function getFilteredData() {
+            return curriculumData.filter(item => {
+                const matchLevel = !filters.level || item.Level === filters.level;
+                const matchStrand = !filters.strand || item.Strand === filters.strand;
+                const matchSubStrand = !filters.subStrand || item['Sub Strand'] === filters.subStrand;
+                const matchCore = !filters.core || item.Core === filters.core;
+                
+                let matchOption = true;
+                if (filters.level === 'Second' && filters.option) {
+                    if (item.Option && item.Option !== '') matchOption = item.Option === filters.option;
+                }
+                return matchLevel && matchStrand && matchSubStrand && matchOption && matchCore;
+            });
+        }
+
+        function updateFilterOptions() {
+            const buildOptions = (id, key, currentVal) => {
+                const select = document.getElementById(id);
+                let values = [...new Set(curriculumData.filter(item => {
+                    const matchLevel = !filters.level || item.Level === filters.level;
+                    const matchStrand = !filters.strand || item.Strand === filters.strand;
+                    const matchSubStrand = !filters.subStrand || item['Sub Strand'] === filters.subStrand;
+                    const matchCore = !filters.core || item.Core === filters.core;
+                    if (id === 'levelFilter') return matchStrand && matchSubStrand && matchCore;
+                    if (id === 'strandFilter') return matchLevel && matchSubStrand && matchCore;
+                    if (id === 'subStrandFilter') return matchLevel && matchStrand && matchCore;
+                    if (id === 'coreFilter') return matchLevel && matchStrand && matchSubStrand;
+                    return true;
+                }).map(i => i[key]))].filter(Boolean);
+
+                if (key === 'Level') values.sort((a, b) => LEVEL_ORDER.indexOf(a) - LEVEL_ORDER.indexOf(b));
+                else values.sort();
+
+                select.innerHTML = `<option value="">All ${key.replace(/([A-Z])/g, ' $1')}</option>`;
+                values.forEach(val => {
+                    const opt = document.createElement('option');
+                    opt.value = val;
+                    opt.textContent = val;
+                    if (val === currentVal) opt.selected = true;
+                    select.appendChild(opt);
+                });
+            };
+            buildOptions('levelFilter', 'Level', filters.level);
+            buildOptions('strandFilter', 'Strand', filters.strand);
+            buildOptions('subStrandFilter', 'Sub Strand', filters.subStrand);
+            buildOptions('coreFilter', 'Core', filters.core);
+
+            const optContainer = document.getElementById('optionFilterContainer');
+            if (filters.level === 'Second') optContainer.classList.remove('hidden');
+            else { optContainer.classList.add('hidden'); filters.option = ''; }
+        }
+
+        function render() {
+            document.getElementById('curriculumList').classList.add('hidden');
+            document.getElementById('matrixView').classList.add('hidden');
+            document.getElementById('gridView').classList.add('hidden');
+
+            if (currentView === 'matrix') {
+                document.getElementById('matrixView').classList.remove('hidden');
+                renderMatrix();
+            } else if (currentView === 'grid') {
+                document.getElementById('gridView').classList.remove('hidden');
+                renderGrid();
+            } else {
+                document.getElementById('curriculumList').classList.remove('hidden');
+                renderList();
+            }
+        }
+        
+        function renderList() {
+            const list = document.getElementById('curriculumList');
+            const data = getFilteredData();
+            list.innerHTML = data.length === 0 ? `<div class="text-center py-20 text-slate-500 italic">No matching curriculum elements found.</div>` :
+                data.map((item) => {
+                    const originalIndex = curriculumData.indexOf(item);
+                    return `
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full uppercase tracking-wider">${item.Level}${item.Option ? ' - Option ' + item.Option : ''}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 leading-snug">${item.Strand}</h3>
+                        <p class="text-indigo-700 font-extrabold text-sm mb-4 tracking-tight">${item['Sub Strand']}</p>
+                        <div class="mb-4 w-full">
+                            <div class="p-4 bg-sky-50 rounded-xl border border-sky-100 mb-4 shadow-sm">
+                                <h4 class="font-extrabold text-sky-800 text-[10px] uppercase tracking-wider mb-1.5">💡 Understand</h4>
+                                <p class="text-xs text-sky-950 font-medium leading-relaxed">${parseMarkdown(item.Understand || 'N/A')}</p>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100 shadow-sm">
+                                    <h4 class="font-extrabold text-emerald-800 text-[10px] uppercase tracking-wider mb-2">🧠 Know</h4>
+                                    ${formatBullets(item.Know)}
+                                </div>
+                                <div class="p-4 bg-amber-50 rounded-xl border border-amber-100 shadow-sm">
+                                    <h4 class="font-extrabold text-amber-800 text-[10px] uppercase tracking-wider mb-2">⚡ Do</h4>
+                                    ${formatBullets(item.Do)}
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="window.showNotesByIndex(${originalIndex})" class="text-xs text-slate-500 underline hover:text-indigo-600 font-semibold transition flex items-center gap-1">
+                            📖 View details &amp; notes
+                        </button>
+                    </div>
+                `}).join('');
+        }
+
+        function renderMatrix() {
+            const container = document.getElementById('matrixView');
+            const data = getFilteredData();
+            
+            const grouped = data.reduce((acc, item) => {
+                if (!acc[item.Strand]) acc[item.Strand] = [];
+                acc[item.Strand].push(item);
+                return acc;
+            }, {});
+
+            let html = `<div class="overflow-x-auto custom-scrollbar"><table class="w-full text-left border-collapse bg-white min-w-[800px]">
+                        <thead class="bg-indigo-900 text-white text-[10px] font-bold uppercase tracking-wider">
+                            <tr><th class="p-4 border-r border-indigo-850 w-[25%]">Sub Strand / Focus</th><th class="p-4 border-r border-indigo-850 w-[33%]">Know</th><th class="p-4 border-r border-indigo-850 w-[33%]">Do</th><th class="p-4 text-center w-[9%]">Notes</th></tr>
+                        </thead>
+                        <tbody class="text-xs text-slate-700 divide-y divide-slate-150">`;
+
+            for (const [strand, items] of Object.entries(grouped)) {
+                html += `<tr class="bg-indigo-50 border-t border-indigo-150"><td colspan="4" class="p-4"><h3 class="font-extrabold text-indigo-900 text-sm tracking-tight">${strand}</h3><p class="text-indigo-750 mt-1 text-xs font-semibold leading-relaxed">${STRAND_DESCRIPTIONS[strand] || ''}</p></td></tr>`;
+                items.forEach((item) => {
+                    const originalIndex = curriculumData.indexOf(item);
+                    html += `<tr class="hover:bg-slate-50 transition"><td class="p-4 border-r border-slate-200 align-top"><span class="block font-bold text-indigo-750 mb-1.5 text-xs">${item['Sub Strand']}</span><span class="text-slate-600 leading-relaxed block mb-2 text-xs italic bg-slate-100 p-2.5 rounded-lg border border-slate-150">${parseMarkdown(item.Understand || '')}</span></td><td class="p-4 border-r border-slate-200 align-top leading-relaxed">${formatBullets(item.Know)}</td><td class="p-4 border-r border-slate-200 align-top leading-relaxed">${formatBullets(item.Do)}</td><td class="p-4 align-top text-center"><button onclick="window.showNotesByIndex(${originalIndex})" class="inline-flex items-center justify-center p-2 rounded-lg bg-slate-100 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition shadow-sm border border-slate-200"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg></button></td></tr>`;
+                });
+            }
+            html += `</tbody></table></div>`;
+            container.innerHTML = html;
+        }
+
+        function renderGrid() {
+            const container = document.getElementById('gridContent');
+            const levelA = LEVEL_ORDER[gridPairIndex];
+            const levelB = LEVEL_ORDER[gridPairIndex + 1];
+            document.getElementById('gridTitle').textContent = `${levelA} vs ${levelB}`;
+            
+            const relevantData = curriculumData.filter(i => {
+                const isLevel = (i.Level === levelA || i.Level === levelB);
+                let matchOption = true;
+                if (filters.option && filters.level === 'Second' && i.Level === 'Second' && i.Option) matchOption = i.Option === filters.option;
+                return isLevel && matchOption && (!filters.core || i.Core === filters.core);
+            });
+            
+            const grouped = relevantData.reduce((acc, item) => {
+                const key = `${item.Strand} | ${item['Sub Strand']}`;
+                if (!acc[key]) acc[key] = { strand: item.Strand, sub: item['Sub Strand'], A: null, B: null };
+                if (item.Level === levelA) acc[key].A = item;
+                if (item.Level === levelB) acc[key].B = item;
+                return acc;
+            }, {});
+
+            let html = `<table class="w-full text-left border-collapse bg-white min-w-[950px]"><thead class="bg-indigo-900 text-white text-[10px] font-bold uppercase tracking-wider"><tr><th class="p-3.5 border-r border-indigo-850 w-[24%]">Strand / Sub Strand</th><th class="p-3.5 border-r border-indigo-850 w-[38%]">${levelA}</th><th class="p-3.5 w-[38%]">${levelB}</th></tr></thead><tbody class="text-[11px] text-slate-700 divide-y divide-slate-150">`;
+
+            Object.entries(grouped).forEach(([key, row]) => {
+                const renderCell = (item, levelName) => {
+                    if (!item) return `<div class="text-slate-400 italic p-2.5">No configuration for this level.</div>`;
+                    return `
+                        <div class="space-y-2.5 p-2 bg-white rounded-lg border border-slate-100 shadow-sm transition hover:shadow">
+                            <div><span class="font-extrabold text-[9px] uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full mb-1 inline-block">🧠 Know</span><div class="pl-2 border-l-2 border-emerald-100">${formatBullets(item.Know)}</div></div>
+                            <div><span class="font-extrabold text-[9px] uppercase tracking-wider text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full mb-1 inline-block">⚡ Do</span><div class="pl-2 border-l-2 border-amber-100">${formatBullets(item.Do)}</div></div>
+                            <div class="pt-2 border-t border-slate-100 flex justify-end"><button onclick="window.showNotesByLookup('${levelName}', '${row.strand.replace(/'/g, "\\'")}', '${row.sub.replace(/'/g, "\\'")}')" class="text-indigo-600 hover:text-indigo-800 font-extrabold text-[10px] underline flex items-center gap-1">📖 View details</button></div>
+                        </div>
+                    `;
+                };
+                html += `<tr class="hover:bg-slate-50 transition"><td class="p-4 border-r border-slate-200 align-top"><div class="font-bold text-indigo-900 text-xs leading-tight mb-1">${row.strand}</div><div class="text-slate-600 font-semibold leading-relaxed mb-2">${row.sub}</div></td><td class="p-3 border-r border-slate-200 align-top bg-sky-50/20">${renderCell(row.A, levelA)}</td><td class="p-3 align-top bg-amber-50/20">${renderCell(row.B, levelB)}</td></tr>`;
+            });
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+        }
+
+        document.getElementById('levelFilter').addEventListener('change', (e) => { filters.level = e.target.value; updateFilterOptions(); render(); });
+        document.getElementById('optionFilter').addEventListener('change', (e) => { filters.option = e.target.value; render(); });
+        document.getElementById('strandFilter').addEventListener('change', (e) => { filters.strand = e.target.value; updateFilterOptions(); render(); });
+        document.getElementById('subStrandFilter').addEventListener('change', (e) => { filters.subStrand = e.target.value; updateFilterOptions(); render(); });
+        document.getElementById('coreFilter').addEventListener('change', (e) => { filters.core = e.target.value; updateFilterOptions(); render(); });
+        
+        document.getElementById('resetFilters').addEventListener('click', () => { filters = { level: '', strand: '', subStrand: '', option: '', core: '' }; updateFilterOptions(); render(); });
+
+        document.getElementById('prevGrid').addEventListener('click', () => { if(gridPairIndex > 0) { gridPairIndex--; renderGrid(); } });
+        document.getElementById('nextGrid').addEventListener('click', () => { if(gridPairIndex < LEVEL_ORDER.length - 2) { gridPairIndex++; renderGrid(); } });
+
+        const views = { 'toggleList': 'list', 'toggleMatrix': 'matrix', 'toggleGrid': 'grid' };
+        Object.entries(views).forEach(([id, view]) => {
+            document.getElementById(id).addEventListener('click', () => {
+                currentView = view;
+                Object.keys(views).forEach(btnId => {
+                    const btn = document.getElementById(btnId);
+                    btn.className = (btnId === id) ? "flex-1 bg-indigo-600 text-white px-5 py-2.5 rounded-lg font-bold text-sm transition shadow-sm" : "flex-1 bg-indigo-50 text-indigo-700 px-5 py-2.5 rounded-lg font-bold text-sm transition hover:bg-indigo-100";
+                });
+                render();
+            });
+        });
+
+        document.getElementById('closeModal').addEventListener('click', closeModal);
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('notesModal').addEventListener('click', (e) => { if (e.target === document.getElementById('notesModal')) closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        window.onload = fetchData;
+    </script>
+</body>
+</html>
