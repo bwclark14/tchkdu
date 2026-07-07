@@ -156,7 +156,7 @@
             <div class="flex gap-2 w-full lg:w-auto mt-2 lg:mt-0">
                 <button id="toggleList" class="flex-1 bg-indigo-600 text-white px-5 py-2.5 rounded-lg hover:bg-indigo-700 transition font-bold text-sm shadow-sm">List View</button>
                 <button id="toggleMatrix" class="flex-1 bg-indigo-50 text-indigo-700 px-5 py-2.5 rounded-lg hover:bg-indigo-100 transition font-bold text-sm">Matrix View</button>
-                <button id="toggleGrid" class="flex-1 bg-indigo-50 text-indigo-700 px-5 py-2.5 rounded-lg hover:bg-indigo-100 transition font-bold text-sm">Grid View</button>
+                <button id="toggleGrid" class="flex-1 bg-indigo-50 text-indigo-700 px-5 py-2.5 rounded-lg hover:bg-indigo-100 transition font-bold text-sm">Progression</button>
             </div>
         </div>
 
@@ -435,7 +435,7 @@
             const container = document.getElementById('gridContent');
             const levelA = LEVEL_ORDER[gridPairIndex];
             const levelB = LEVEL_ORDER[gridPairIndex + 1];
-            document.getElementById('gridTitle').textContent = `${levelA} vs ${levelB}`;
+            document.getElementById('gridTitle').textContent = `${levelA} into ${levelB}`;
             
             const relevantData = curriculumData.filter(i => {
                 const isLevel = (i.Level === levelA || i.Level === levelB);
